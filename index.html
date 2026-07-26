@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday My Love</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body class="front">
+  <div class="content">
+    <h1 class="birthday-message">Happy Birthday, My Muffin ❤️ </h1>
+    <p class="letter-message">
+      On this special day, I just want to say...  
+      You are my world, my joy, and my forever.  
+      May your birthday be as magical as you are! 💌
+    </p>
+    <nav>
+      <a href="letter.html">For You</a> |
+      <a href="memories.html">Memories</a>
+    </nav>
+  </div>
+
+  <div id="balloons"></div>
+
+  <script>
+    // 🎈 Multiple balloons floating
+    for (let i = 0; i < 15; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = (6 + Math.random() * 4) + "s";
+      balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+      document.getElementById("balloons").appendChild(balloon);
+    }
+
+    // 🎈 One special balloon + firecracker burst (only once on load)
+    window.onload = function() {
+      let specialBalloon = document.createElement("div");
+      specialBalloon.className = "balloon special";
+      specialBalloon.style.left = "50vw";
+      document.getElementById("balloons").appendChild(specialBalloon);
+
+      // Firecracker burst after 2 seconds
+      setTimeout(() => {
+        let firecracker = document.createElement("div");
+        firecracker.className = "firecracker";
+        firecracker.style.left = "50vw";
+        firecracker.style.top = "50vh";
+        document.body.appendChild(firecracker);
+        setTimeout(() => firecracker.remove(), 1500);
+      }, 2000);
+    };
+  </script>
+</body>
+</html>

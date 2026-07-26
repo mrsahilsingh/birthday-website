@@ -1,0 +1,346 @@
+/* General body styling */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* Front page with dark fade overlay */
+body.front {
+  background: url("https://mrsahilsingh.github.io/birthday-website/background.jpeg") no-repeat center center fixed;
+  background-size: cover;   /* keeps full coverage without distortion */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+
+
+/* Black fade overlay */
+body.front::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+  z-index: -1;
+}
+
+/* Centered content */
+.content {
+  text-align: center;
+}
+
+/* Birthday message */
+.birthday-message {
+  font-family: 'Pacifico', cursive;
+  font-size: 5em;
+  text-shadow: 0 0 20px #d8827a;
+  margin: 0;
+}
+
+.letter-message {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3em;
+  max-width: 800px;
+  margin: 20px auto;
+  line-height: 1.5;
+}
+
+
+/* Navigation */
+nav a {
+  text-decoration: none;
+  color: #fff;
+  background: #241d1c;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin: 10px;
+  display: inline-block;
+  transition: background 0.3s;
+}
+nav a:hover {
+  background: #ff9a9e;
+}
+
+/* Balloon styling */
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  width: 60px;
+  height: 80px;
+  border-radius: 50% 50% 50% 50%;
+  animation: floatUp linear infinite;
+  box-shadow: inset -5px -10px rgba(0,0,0,0.2);
+}
+
+/* Balloon string */
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  width: 2px;
+  height: 40px;
+  background: #555;
+}
+
+/* Special balloon (center one) */
+.balloon.special {
+  width: 80px;
+  height: 100px;
+  background: red;
+  animation-duration: 8s;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Firecracker burst */
+.firecracker {
+  position: absolute;
+  width: 30px;
+  height: 10px;
+  background: rgb(229, 229, 126);
+  border-radius: 50%;
+  animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(3); opacity: 1; }
+  100% { transform: scale(5); opacity: 0; }
+}
+
+
+/* Confetti burst */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: burst 1s ease-out forwards;
+}
+@keyframes burst {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* Letter page background */
+body.letter-page {
+  background: url("https://mrsahilsingh.github.io/birthday-website/letter-bg.jpeg") no-repeat center center fixed;
+  background-size: contain; /* prevents zooming */
+  background-color: #000; /* fills empty space around image */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #fff;
+  text-align: center;
+  padding: 80px 0; /* adds top and bottom gap */
+}
+
+/* Letter frame styling */
+.letter-frame {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 60px 50px;
+  border-radius: 20px;
+  max-width: 900px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Heading font */
+.letter-frame h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3em;
+  margin-bottom: 30px;
+  color: #ffebcd;
+  text-shadow: 0 0 15px #ff6f61;
+}
+
+/* Paragraph font */
+.letter-frame p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4em;
+  line-height: 1.8;
+  margin: 0 auto;
+  max-width: 800px;
+  text-align: justify;
+  color: #f8f8f8;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Back button */
+.letter-frame a {
+  display: inline-block;
+  margin-top: 30px;
+  text-decoration: none;
+  color: #fff;
+  background: #342f2e;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.letter-frame a:hover {
+  background: #ff9a9e;
+}
+
+
+/* Memories page */
+body.memories {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  color: #333;
+  text-align: center;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.memory {
+  text-align: center;
+}
+
+.memory p {
+  margin-top: 8px;
+  font-size: 1.2em;
+  color: #444;
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Gallery images */
+.gallery img {
+  width: 50%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Lightbox styling */
+#lightbox {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(51, 42, 42, 0.9);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 90%;
+  border-radius: 10px;
+  object-fit: contain; /* keeps aspect ratio */
+}
+
+
+#lightbox-caption {
+  color: #fff;
+  font-size: 1.5em;
+  margin-top: 15px;
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Controls */
+#close, #prev, #next {
+  position: absolute;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  user-select: none;
+}
+
+#close {
+  top: 20px; right: 30px;
+}
+
+#prev {
+  top: 50%; left: 30px;
+  transform: translateY(-50%);
+}
+
+#next {
+  top: 50%; right: 30px;
+  transform: translateY(-50%);
+}
+/* Memories page with background image */
+body.memories {
+  background: url("https://mrsahilsingh.github.io/birthday-website/memories-bg.jpeg") no-repeat center 20% fixed;
+  background-size: cover;        /* ensures full coverage */
+  background-color: #000;        /* fills gaps if image doesn’t cover */
+  color: #fff;                   /* makes text readable */
+  text-align: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Fade overlay */
+body.memories::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));
+  z-index: -1; /* keeps overlay behind content */
+}
+/* Gallery styling */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.memory {
+  text-align: center;
+}
+
+.memory p {
+  margin-top: 8px;
+  font-size: 1.2em;
+  color: #ffebcd; /* softer romantic caption color */
+  font-family: 'Playfair Display', serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .birthday-message {
+    font-size: 2em;
+  }
+}
